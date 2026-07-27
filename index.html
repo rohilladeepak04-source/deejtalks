@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deej Talks | Real Stories. Real Conversations.</title>
+<meta name="description" content="Deej Talks is a podcast by Daljeet Singh Bedi. Honest conversations with people whose lives carry lessons worth hearing. Have a story? Request an invitation.">
+<meta property="og:title" content="Deej Talks | Real Stories. Real Conversations.">
+<meta property="og:description" content="A podcast by Daljeet Singh Bedi. One conversation at a time. One story at a time.">
+<meta property="og:image" content="https://i.ytimg.com/vi/SbTkOfz-QSE/maxresdefault.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%23FF4500' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-raised: #f7f7f7;
+    --line: rgba(11, 11, 11, 0.10);
+    --line-strong: rgba(11, 11, 11, 0.22);
+    --text: #0b0b0b;
+    --text-dim: #606060;
+    --accent: #ff4500;
+    --accent-gold: #ffd700;
+    --accent-soft: rgba(255, 69, 0, 0.09);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --font-display: "Titillium Web", "Arial Black", sans-serif;
+    --font-body: "Inter", "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-dim);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* dark-band re-theme: everything downstream reuses the same components on a dark surface */
+  .dark {
+    background: #0b0b0d; color: #c7c7cc;
+    --bg: #0b0b0d; --bg-raised: #18181b;
+    --text: #ffffff; --text-dim: #b7b7bd;
+    --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.28);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    height: 78px;
+    display: flex; align-items: center;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    color: #fff;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .nav.scrolled {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+    color: var(--text);
+  }
+  .nav-inner {
+    width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; color: inherit; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background-image: linear-gradient(165deg, var(--accent-gold), var(--accent));
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 900; font-size: 19px; letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: inherit;
+    white-space: nowrap;
+  }
+  .wordmark em { color: var(--accent); font-style: normal; }
+  .brand-tag { font-style: italic; font-weight: 500; font-size: 11px; color: inherit; opacity: 0.8; }
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+  .nav-links a {
+    position: relative;
+    font-size: 13.5px; font-weight: 600; color: inherit;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    transition: color 0.25s var(--ease);
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-social { display: flex; gap: 14px; align-items: center; }
+  .nav-social a {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: inherit; border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .nav.scrolled .nav-social a { border-color: var(--line-strong); }
+  .nav-social a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-body); font-weight: 700; font-size: 15px;
+    text-transform: capitalize;
+    padding: 15px 30px; border-radius: 999px;
+    border: none; cursor: pointer; white-space: nowrap;
+    background-image: linear-gradient(165deg, var(--accent-gold) 0%, var(--accent) 100%);
+    color: #fff;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-image 0.25s var(--ease);
+  }
+  .btn:hover {
+    background-image: linear-gradient(165deg, var(--accent) 0%, var(--accent) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(255, 69, 0, 0.28);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-sm { padding: 10px 22px; font-size: 13.5px; }
+  .btn-outline {
+    background-image: none; background: transparent;
+    color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.55);
+  }
+  .btn-outline:hover { border-color: var(--accent-gold); color: var(--accent-gold); box-shadow: none; background-image: none; transform: translateY(-2px); }
+  .btn svg { flex-shrink: 0; }
+
+  .link-arrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px; color: var(--accent);
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.25s var(--ease), gap 0.25s var(--ease);
+  }
+  .link-arrow:hover { border-color: var(--accent); gap: 12px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: clamp(560px, 78vh, 760px);
+    display: flex; align-items: center;
+    padding: 130px 0 64px;
+    background: #0b0b0d;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 900px 620px at 88% 15%, rgba(255, 69, 0, 0.22), transparent 62%),
+      radial-gradient(ellipse 700px 500px at 8% 95%, rgba(255, 215, 0, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; width: 100%; }
+  .hero-inner { max-width: 620px; }
+  .hero-photo {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 40px 90px rgba(0,0,0,0.5);
+    transform: rotate(1.5deg);
+  }
+  .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .hero-photo::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(6,6,8,.5), transparent 40%);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--accent-gold); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700; text-transform: capitalize;
+    font-size: clamp(34px, 4.8vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+  .hero h1 .accent-line { color: var(--accent-gold); }
+  .hero p.sub {
+    font-size: 17.5px; color: rgba(255,255,255,0.82);
+    max-width: 52ch; margin-bottom: 34px;
+  }
+  .hero p.sub strong { color: #fff; font-weight: 700; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  /* ---------- ABOUT BAND ---------- */
+  .band { padding: 100px 0; }
+  .band.soft { background: var(--bg-raised); }
+  .about-band-grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px; align-items: center;
+  }
+  .photo-accent { position: relative; }
+  .photo-accent::before {
+    content: "";
+    position: absolute; top: -22px; left: -22px;
+    width: 76px; height: 76px;
+    background-image: linear-gradient(135deg, var(--accent-gold), var(--accent));
+    border-radius: 16px;
+    z-index: 0;
+  }
+  .about-band-photo {
+    position: relative; z-index: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(11, 11, 11, 0.14);
+  }
+  .about-band-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700; text-transform: capitalize;
+    font-size: clamp(28px, 3.4vw, 42px);
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .section-body { color: var(--text-dim); font-size: 16.5px; max-width: 58ch; }
+  .accent-underline { display: block; width: 44px; height: 3px; background: var(--accent); margin: 22px 0 0; border-radius: 2px; }
+
+  /* ---------- VIDEO STRIP ---------- */
+  .strip { padding: 0 0 100px; background: var(--bg); }
+  .strip-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  .strip-tile {
+    position: relative; aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #000;
+    display: block;
+  }
+  .strip-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .strip-tile:hover img { transform: scale(1.05); }
+  .strip-tile .strip-play {
+    position: absolute; inset: 0; margin: auto;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(0,0,0,0.5); border: 1.5px solid rgba(255,255,255,0.7);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 100px 0; }
+
+  /* ---------- WHY ---------- */
+  .why-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .why-card {
+    position: relative;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+    padding-bottom: 4px;
+    transition: transform 0.35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11,11,11,.1); }
+  .why-card::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background-image: linear-gradient(90deg, var(--accent-gold), var(--accent));
+  }
+  .why-icon {
+    width: 100%; height: 118px;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-body { padding: 22px 24px 20px; }
+  .why-card h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 17.5px;
+    color: var(--text); letter-spacing: -0.005em; margin-bottom: 8px;
+  }
+  .why-card p { color: var(--text-dim); font-size: 14.5px; line-height: 1.55; }
+
+  /* ---------- QUOTE ---------- */
+  .quote-band { text-align: center; padding: 100px 0; }
+  .quote-band blockquote {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.4; letter-spacing: -0.01em;
+    color: #fff;
+    max-width: 900px; margin: 0 auto 32px;
+    font-style: italic;
+  }
+  .quote-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 26px; border-radius: 999px;
+    background-image: linear-gradient(165deg, var(--accent-gold), var(--accent));
+    font-weight: 700; font-size: 14px; color: #fff;
+  }
+
+  /* ---------- ABOUT / HOST ---------- */
+  .about-grid {
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: 72px; align-items: center;
+  }
+  .about-photo img {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(11, 11, 11, 0.12);
+  }
+  .about-stat { margin-top: 36px; display: flex; gap: 48px; flex-wrap: wrap; }
+  .about-stat .stat b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 40px; letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .about-stat .stat span { color: var(--text-dim); font-size: 14.5px; }
+  .about-stat .stat b em { color: var(--accent); font-style: normal; }
+  .about-grid .section-body + .section-body { margin-top: 14px; }
+
+  /* ---------- CATEGORIES ---------- */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    align-content: center;
+  }
+  .categories-grid { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 56px; align-items: center; }
+  .cat-card {
+    text-align: center;
+    padding: 22px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-raised);
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 14.5px; color: var(--text);
+    transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .cat-card:hover { border-color: var(--accent); color: var(--accent-gold); transform: translateY(-3px); }
+
+  /* ---------- PROCESS (zigzag timeline) ---------- */
+  .timeline { position: relative; margin-top: 56px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px;
+    width: 3px; background-image: linear-gradient(var(--accent-gold), var(--accent));
+    transform: translateX(-50%);
+  }
+  .t-step {
+    position: relative;
+    display: grid; grid-template-columns: 1fr 50px 1fr;
+    align-items: center; margin-bottom: 28px;
+  }
+  .t-step:last-child { margin-bottom: 0; }
+  .t-marker {
+    grid-column: 2; justify-self: center;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--bg);
+    position: relative; z-index: 1;
+  }
+  .t-content {
+    position: relative;
+    background-image: linear-gradient(135deg, var(--accent-gold), #ffcf33);
+    border-radius: 10px;
+    padding: 20px 26px;
+    color: #17170a;
+  }
+  .t-step:nth-child(odd) .t-content { grid-column: 1; }
+  .t-step:nth-child(even) .t-content { grid-column: 3; }
+  .t-step:nth-child(odd) .t-content::after {
+    content: ""; position: absolute; top: 50%; right: -11px; transform: translateY(-50%);
+    border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+    border-left: 11px solid #ffd700;
+  }
+  .t-step:nth-child(even) .t-content::after {
+    content: ""; position: absolute; top: 50%; left: -11px; transform: translateY(-50%);
+    border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+    border-right: 11px solid #ffd700;
+  }
+  .t-step-label {
+    font-family: var(--font-display); font-weight: 700; font-size: 13px;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .t-step:nth-child(odd) .t-step-label { grid-column: 3; padding-left: 24px; text-align: left; }
+  .t-step:nth-child(even) .t-step-label { grid-column: 1; padding-right: 24px; text-align: right; }
+  .t-content h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 17.5px;
+    letter-spacing: -0.005em; margin-bottom: 6px;
+  }
+  .t-content p { font-size: 14px; line-height: 1.5; }
+
+  /* ---------- EPISODES ---------- */
+  .ep-badge {
+    display: inline-block; padding: 7px 18px; border-radius: 999px;
+    background: rgba(52, 199, 89, 0.16); color: #34c759;
+    font-family: var(--font-display); font-weight: 700; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .featured-player {
+    margin-top: 48px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.4s var(--ease);
+  }
+  .featured-player:hover { border-color: var(--accent); }
+  .featured-player .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .featured-player img, .featured-player iframe {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0; border: 0;
+  }
+  .featured-player .thumb-wrap::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 45%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .featured-player.playing .thumb-wrap::after { opacity: 0; }
+  .featured-player .big-play {
+    position: absolute; inset: 0; margin: auto;
+    width: 92px; height: 92px; border-radius: 50%;
+    background-image: linear-gradient(165deg, var(--accent-gold), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 40px rgba(255, 69, 0, 0.35);
+    transition: transform 0.3s var(--ease);
+    z-index: 2;
+  }
+  .featured-player:hover .big-play { transform: scale(1.08); }
+  .featured-player.playing .big-play { display: none; }
+  .featured-player .big-play svg { margin-left: 5px; }
+  .featured-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    padding: 24px 28px;
+    border-top: 1px solid var(--line);
+  }
+  .featured-meta h3 {
+    font-family: var(--font-display); font-weight: 700; font-size: 21px;
+    color: var(--text); letter-spacing: -0.01em;
+  }
+  .featured-meta p { color: var(--text-dim); font-size: 15px; margin-top: 4px; max-width: 62ch; }
+  .date-chip {
+    font-weight: 700; font-size: 14px;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    padding: 8px 16px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .ep-grid {
+    display: none;
+    margin-top: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .ep-grid.show { display: grid; }
+  .ep-card {
+    display: flex; gap: 18px; align-items: center;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .ep-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .ep-card .ep-thumb {
+    width: 168px; flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .ep-card .ep-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .ep-card:hover .ep-thumb img { transform: scale(1.06); }
+  .ep-card h4 { font-family: var(--font-display); font-weight: 700; font-size: 16.5px; line-height: 1.25; color: var(--text); letter-spacing: -0.01em; }
+  .ep-card .ep-date { display: block; margin-top: 8px; font-size: 13px; color: var(--text-dim); font-weight: 500; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee {
+    background: var(--accent-gold);
+    padding: 20px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track { display: inline-block; animation: slide 26s linear infinite; }
+  .marquee span {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 20px;
+    letter-spacing: 0.02em;
+    color: #17170a;
+    padding-right: 28px;
+  }
+  .marquee b { padding-left: 28px; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- SHORTS ---------- */
+  .shorts-row {
+    margin-top: 48px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(230px, 270px);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .short-card {
+    scroll-snap-align: start;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    display: flex; flex-direction: column;
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .short-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .short-card .short-thumb { aspect-ratio: 9 / 14; overflow: hidden; }
+  .short-card .short-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+  .short-card:hover .short-thumb img { transform: scale(1.05); }
+  .short-card .short-label {
+    padding: 16px 18px;
+    font-weight: 700; font-size: 14.5px; line-height: 1.4;
+    color: var(--text);
+    flex: 1;
+  }
+  .short-card .short-views {
+    padding: 0 18px 16px;
+    font-size: 13px; color: var(--text-dim); font-weight: 500;
+  }
+
+  /* ---------- INVITE ---------- */
+  .invite-grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px; align-items: center;
+  }
+  .invite-photo {
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px rgba(11, 11, 11, 0.1);
+  }
+  .invite-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  .invite-form { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .field input, .field textarea {
+    background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+    padding: 13px 16px; color: var(--text); font: inherit; font-size: 15px;
+    transition: border-color 0.25s var(--ease);
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .check-field { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px; }
+  .check-field input { margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+  .check-field label { font-size: 13.5px; color: var(--text-dim); line-height: 1.5; }
+  .invite-form .btn { width: 100%; justify-content: center; }
+  .form-note { margin-top: 16px; font-size: 13px; color: var(--text-dim); text-align: center; }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: #0b0b0d; color: #a9a9ae; border-top: 3px solid; border-image: linear-gradient(90deg, var(--accent-gold), var(--accent)) 1; padding-top: 76px; }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr;
+    gap: 48px; padding-bottom: 52px;
+  }
+  .footer-blurb { color: #a9a9ae; font-size: 14.5px; margin-top: 18px; max-width: 34ch; }
+  .footer-heading {
+    font-family: var(--font-display); font-weight: 700; font-size: 15px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #fff; margin-bottom: 20px;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 13px; }
+  .footer-links a { font-size: 14.5px; font-weight: 500; color: #a9a9ae; transition: color 0.25s; }
+  .footer-links a:hover { color: var(--accent-gold); }
+  .footer-social { display: flex; gap: 12px; margin-bottom: 22px; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2); color: #fff;
+    transition: color 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  .footer-social a:hover { color: var(--accent-gold); border-color: var(--accent-gold); transform: translateY(-2px); }
+  .footer-contact { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #a9a9ae; margin-bottom: 22px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 24px 0;
+    text-align: center;
+    font-size: 13.5px; color: #85858b;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.08s; }
+  .reveal-d2 { transition-delay: 0.16s; }
+
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    section, .band { padding: 72px 0; }
+    .hero { min-height: auto; padding: 118px 0 56px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .hero-photo { max-width: 340px; transform: none; }
+    .about-band-grid, .about-grid, .invite-grid, .categories-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-band-grid .photo-accent { order: -1; }
+    .about-grid .about-photo { order: -1; max-width: 420px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .strip-grid { grid-template-columns: repeat(2, 1fr); }
+    .featured-meta { flex-direction: column; align-items: flex-start; }
+    .ep-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .t-step { grid-template-columns: 30px 1fr; }
+    .t-marker { grid-column: 1; }
+    .t-step:nth-child(odd) .t-content, .t-step:nth-child(even) .t-content { grid-column: 2; }
+    .t-step:nth-child(odd) .t-content::after, .t-step:nth-child(even) .t-content::after { display: none; }
+    .t-step-label { display: none; }
+    .timeline::before { left: 15px; }
+  }
+  @media (max-width: 560px) {
+    .ep-card { flex-direction: column; align-items: stretch; }
+    .ep-card .ep-thumb { width: 100%; }
+    .invite-form { padding: 26px; }
+    .why-grid, .cat-grid, .strip-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2h-2v2a9 9 0 0 0 8 8.94V23h-3v2h8v-2h-3v-2.06A9 9 0 0 0 21 12v-2h-2z"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="wordmark">DEEJ<em>TALKS</em></span>
+        <span class="brand-tag">with Daljeet Singh Bedi</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#process">Process</a>
+      <a href="#invite">Request Invitation</a>
+    </div>
+    <div class="nav-social">
+      <a href="https://www.youtube.com/@Deejtalks" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/deejbedi" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.8.2 4.9.4 4.1.7c-.8.3-1.5.7-2.2 1.4C1.2 2.8.8 3.5.5 4.3.2 5.1 0 6 .1 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.2.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 2.9.6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.2-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-2.9.1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.2-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2C21.6 1.2 20.9.8 20.1.5c-.8-.3-1.7-.5-2.9-.6C15.9 0 15.5 0 12.2 0H12zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6zM19.7 5.6a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="hero-eyebrow reveal in">Deej Talks Podcast</span>
+      <h1 class="reveal in">A Space For Real People <span class="accent-line">To Share Their Stories</span></h1>
+      <p class="sub reveal in reveal-d1">Deej Talks is a podcast by <strong>Daljeet Singh Bedi</strong> — honest, unscripted conversations with people whose lives carry lessons worth hearing.</p>
+      <div class="hero-ctas reveal in reveal-d2">
+        <a class="btn" href="#invite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+          Request Invitation
+        </a>
+        <a class="btn btn-outline" href="#episodes">Browse Episodes</a>
+      </div>
+    </div>
+    <figure class="hero-photo reveal in reveal-d2">
+      <img src="https://yt3.googleusercontent.com/PYNjLSxOrzS3s9X3uZHriSn2Koz8Gb71pgcrIb0zsEMXQW5XLX97Iv9IgopDXshRjZTfCgS5xQ=s900-c-k-c0x00ffffff-no-rj" alt="Daljeet Singh Bedi, host of Deej Talks" loading="lazy">
+    </figure>
+  </div>
+</header>
+
+<!-- ABOUT BAND -->
+<section class="band">
+  <div class="wrap about-band-grid">
+    <div class="photo-accent reveal">
+      <figure class="about-band-photo">
+        <img src="https://yt3.googleusercontent.com/PYNjLSxOrzS3s9X3uZHriSn2Koz8Gb71pgcrIb0zsEMXQW5XLX97Iv9IgopDXshRjZTfCgS5xQ=s900-c-k-c0x00ffffff-no-rj" alt="Daljeet Singh Bedi, host of Deej Talks" loading="lazy">
+      </figure>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Deej Talks</span>
+      <h2 class="section-title reveal">A Space for Real Stories, Real People, Real Lessons</h2>
+      <p class="section-body reveal reveal-d1">Deej Talks is a growing conversation platform built around one idea: everyone has a story worth hearing. Hosted by Daljeet Singh Bedi, every episode is an unscripted sit-down with people carrying real lessons — recorded to motivate, educate, and inspire.</p>
+      <br>
+      <a class="btn btn-sm reveal reveal-d1" href="#about">Know More</a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO STRIP -->
+<section class="strip">
+  <div class="wrap">
+    <div class="strip-grid reveal">
+      <a class="strip-tile" href="https://www.youtube.com/shorts/XrG06J6YIi8" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/XrG06J6YIi8/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Deej Talks short" loading="lazy"><span class="strip-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <a class="strip-tile" href="https://www.youtube.com/shorts/lMTKqQBFjJ4" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/lMTKqQBFjJ4/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Deej Talks short" loading="lazy"><span class="strip-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <a class="strip-tile" href="https://www.youtube.com/shorts/eZv5EvFMrbo" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/eZv5EvFMrbo/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Deej Talks short" loading="lazy"><span class="strip-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <a class="strip-tile" href="https://www.youtube.com/shorts/PNZQ1VBSiWo" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/PNZQ1VBSiWo/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Deej Talks short" loading="lazy"><span class="strip-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <span class="eyebrow reveal">Why Choose Deej Talks</span>
+    <h2 class="section-title reveal">The Deej Talks Experience</h2>
+    <p class="section-body reveal reveal-d1">Every guest gets the same care — a clean set, an honest conversation, and an episode built to actually reach people.</p>
+    <div class="why-grid reveal reveal-d1">
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
+        <div class="why-body"><h3>Real, Unscripted Conversations</h3><p>No question cards, no rehearsed answers — just an honest back-and-forth that goes wherever the story goes.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
+        <div class="why-body"><h3>Clean, Studio-Grade Production</h3><p>Multi-camera video and clear audio, edited to actually look and sound like a proper show.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="why-body"><h3>Thoughtful Guest Curation</h3><p>Every guest is chosen, not slotted in — because the story has to be worth the runtime.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        <div class="why-body"><h3>A Guided, Comfortable Experience</h3><p>You know the topic and the flow before you sit down, so recording day has no surprises.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div class="why-body"><h3>Attention to Every Detail</h3><p>Sound, lighting, edit, pacing — every part of the episode gets the same care.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></span>
+        <div class="why-body"><h3>Built for Real Reach</h3><p>Full episodes on YouTube, plus shorts and clips, so your story travels past our regulars.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-band dark">
+  <div class="wrap">
+    <blockquote class="reveal">"A real conversation can change how someone sees their own story. That's the only reason Deej Talks exists — to let people say the things that actually mattered."</blockquote>
+    <span class="quote-tag reveal reveal-d1">Daljeet Singh Bedi — Host, Deej Talks</span>
+  </div>
+</section>
+
+<!-- ABOUT / HOST -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow reveal">Meet Your Host</span>
+      <h2 class="section-title reveal">Behind the Mic</h2>
+      <p class="section-body reveal reveal-d1">Daljeet Singh Bedi started Deej Talks to hand the mic to real people — entrepreneurs, educators, creators, and everyday individuals with journeys worth talking about.</p>
+      <p class="section-body reveal reveal-d1">Every conversation is recorded without a script, built around curiosity rather than a checklist of questions, so guests can speak the way they actually think. More than a podcast, Deej Talks is an attempt to give space to stories that usually go untold — one honest episode at a time.</p>
+      <div class="about-stat reveal reveal-d2">
+        <div class="stat">
+          <b>24.3K<em>+</em></b>
+          <span>YouTube subscribers</span>
+        </div>
+        <div class="stat">
+          <b>Ep. 01</b>
+          <span>Live now, more on the way</span>
+        </div>
+      </div>
+    </div>
+    <figure class="about-photo reveal">
+      <img src="https://yt3.googleusercontent.com/PYNjLSxOrzS3s9X3uZHriSn2Koz8Gb71pgcrIb0zsEMXQW5XLX97Iv9IgopDXshRjZTfCgS5xQ=s900-c-k-c0x00ffffff-no-rj" alt="Daljeet Singh Bedi, host of Deej Talks" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="dark" id="categories">
+  <div class="wrap categories-grid">
+    <div>
+      <h2 class="section-title reveal" style="color:#fff;">Stories From Every Walk of Life</h2>
+      <p class="section-body reveal reveal-d1" style="color:#c7c7cc;">Deej Talks doesn't stick to one lane — if the story has a real lesson in it, it belongs on the show.</p>
+      <span class="accent-underline reveal reveal-d1"></span>
+    </div>
+    <div class="cat-grid reveal reveal-d1">
+      <div class="cat-card">Entrepreneurs</div>
+      <div class="cat-card">Educators</div>
+      <div class="cat-card">Sports Coaches</div>
+      <div class="cat-card">Social Impact Leaders</div>
+      <div class="cat-card">Authors &amp; Creators</div>
+      <div class="cat-card">Wellness Experts</div>
+      <div class="cat-card">Policy &amp; Public Voices</div>
+      <div class="cat-card">Everyday Achievers</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow reveal">The Process</span>
+    <h2 class="section-title reveal">From a Message to a Full Episode</h2>
+    <p class="section-body reveal reveal-d1">Six simple steps, nothing hidden. Here's exactly what happens after you apply.</p>
+    <div class="timeline reveal reveal-d1">
+      <div class="t-step">
+        <div class="t-content"><h3>Share Your Story</h3><p>Fill the short form below with a few lines about who you are and what you'd talk about.</p></div>
+        <div class="t-marker"></div>
+        <div class="t-step-label">Step 1</div>
+      </div>
+      <div class="t-step">
+        <div class="t-step-label">Step 2</div>
+        <div class="t-marker"></div>
+        <div class="t-content"><h3>We Review It</h3><p>Every submission is read by the team personally — nothing disappears into a black hole.</p></div>
+      </div>
+      <div class="t-step">
+        <div class="t-content"><h3>A Quick Call</h3><p>If it's a fit, we hop on a short call to know you and the story a little better.</p></div>
+        <div class="t-marker"></div>
+        <div class="t-step-label">Step 3</div>
+      </div>
+      <div class="t-step">
+        <div class="t-step-label">Step 4</div>
+        <div class="t-marker"></div>
+        <div class="t-content"><h3>Topic &amp; Prep</h3><p>We lock the theme together and share prep notes, so nothing is a surprise later.</p></div>
+      </div>
+      <div class="t-step">
+        <div class="t-content"><h3>Recording Day</h3><p>You sit down, the mic goes on, and we talk — no retakes chasing a "perfect" answer.</p></div>
+        <div class="t-marker"></div>
+        <div class="t-step-label">Step 5</div>
+      </div>
+      <div class="t-step">
+        <div class="t-step-label">Step 6</div>
+        <div class="t-marker"></div>
+        <div class="t-content"><h3>Episode Goes Live</h3><p>Full episode on YouTube, plus shorts and clips, so the story actually travels.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section class="dark" id="episodes">
+  <div class="wrap">
+    <span class="ep-badge reveal">Podcast Episodes</span>
+    <h2 class="section-title reveal" style="color:#fff;">Full conversations, no shortcuts.</h2>
+    <p class="section-body reveal reveal-d1" style="color:#c7c7cc;">The newest episodes land here automatically, straight from the channel. Press play and stay a while.</p>
+
+    <div class="featured-player reveal reveal-d1" id="player" role="button" tabindex="0" aria-label="Play the featured episode">
+      <div class="thumb-wrap" id="playerThumbWrap">
+        <img id="playerThumb" src="https://i.ytimg.com/vi/SbTkOfz-QSE/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="Featured episode" loading="lazy">
+        <span class="big-play">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </div>
+      <div class="featured-meta">
+        <div>
+          <h3 id="playerTitle">He Lost His Sight, Not His Vision</h3>
+          <p id="playerSub">The inspiring story of a blind teacher</p>
+        </div>
+        <span class="date-chip" id="playerDate">10 Jul 2026</span>
+      </div>
+    </div>
+
+    <div class="ep-grid" id="epGrid"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>REAL STORIES, REAL PEOPLE <b>✦</b></span><span>ONE CONVERSATION AT A TIME <b>✦</b></span><span>EVERY EPISODE IS A LESSON <b>✦</b></span><span>HONEST TALK, NO SCRIPT <b>✦</b></span>
+  </div>
+</div>
+
+<!-- SHORTS -->
+<section id="shorts">
+  <div class="wrap">
+    <span class="eyebrow reveal">Between the Episodes</span>
+    <h2 class="section-title reveal">Moments from the studio</h2>
+    <p class="section-body reveal reveal-d1">Stories that could not wait for a full episode.</p>
+    <div class="shorts-row reveal reveal-d1">
+      <a class="short-card" href="https://www.youtube.com/shorts/XrG06J6YIi8" target="_blank" rel="noopener">
+        <div class="short-thumb"><img src="https://i.ytimg.com/vi/XrG06J6YIi8/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Short: How do blind people play cricket?" loading="lazy"></div>
+        <div class="short-label">How do blind people play cricket?</div>
+        <div class="short-views">883 views</div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/lMTKqQBFjJ4" target="_blank" rel="noopener">
+        <div class="short-thumb"><img src="https://i.ytimg.com/vi/lMTKqQBFjJ4/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Short: One conversation at a time" loading="lazy"></div>
+        <div class="short-label">One conversation at a time. One story at a time.</div>
+        <div class="short-views">771 views</div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/eZv5EvFMrbo" target="_blank" rel="noopener">
+        <div class="short-thumb"><img src="https://i.ytimg.com/vi/eZv5EvFMrbo/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Short: Episode 1 teaser" loading="lazy"></div>
+        <div class="short-label">Episode 1 is finally here. A story beyond sight.</div>
+        <div class="short-views">850 views</div>
+      </a>
+      <a class="short-card" href="https://www.youtube.com/shorts/PNZQ1VBSiWo" target="_blank" rel="noopener">
+        <div class="short-thumb"><img src="https://i.ytimg.com/vi/PNZQ1VBSiWo/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Short: Lights. Cameras. Conversations." loading="lazy"></div>
+        <div class="short-label">Lights. Cameras. Conversations.</div>
+        <div class="short-views">62 views</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INVITE -->
+<section id="invite">
+  <div class="wrap invite-grid">
+    <figure class="invite-photo reveal">
+      <img src="https://i.ytimg.com/vi/eZv5EvFMrbo/oar2.jpg" onerror="this.onerror=null;this.src=this.src.replace('oar2','hqdefault')" alt="Deej Talks studio recording" loading="lazy">
+    </figure>
+    <div class="reveal reveal-d1">
+      <span class="eyebrow">Be a Guest</span>
+      <h2 class="section-title">Request Invitation</h2>
+      <p class="section-body" style="margin-bottom: 32px;">Have a story worth telling? Fill this out and our team will personally get back to you.</p>
+
+      <form class="invite-form" id="inviteForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Full Name</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-city">City</label>
+            <input id="f-city" name="city" type="text" required autocomplete="address-level2">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-social">Instagram / LinkedIn / Website</label>
+          <input id="f-social" name="social" type="text" placeholder="Link to your profile" required>
+        </div>
+        <div class="field">
+          <label for="f-story">Brief About Your Story or Experience</label>
+          <textarea id="f-story" name="story" placeholder="In a couple of lines, what's the story you want to tell?" required></textarea>
+        </div>
+        <div class="check-field">
+          <input id="f-ack" name="ack" type="checkbox" required>
+          <label for="f-ack">I confirm the details above are accurate and agree to be contacted by the Deej Talks team about this request.</label>
+        </div>
+        <button class="btn" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Submit Request
+        </button>
+        <p class="form-note">We reply to every genuine submission within a few days.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a href="#top" class="brand" style="color:#fff;">
+        <span class="brand-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2h-2v2a9 9 0 0 0 8 8.94V23h-3v2h8v-2h-3v-2.06A9 9 0 0 0 21 12v-2h-2z"/></svg></span>
+        <span class="brand-text"><span class="wordmark">DEEJ<em>TALKS</em></span></span>
+      </a>
+      <p class="footer-blurb">Deej Talks is a growing conversation platform hosted by Daljeet Singh Bedi — real stories, one honest episode at a time.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <div class="footer-links">
+        <a href="#episodes">Podcast Episodes</a>
+        <a href="#process">The Process</a>
+        <a href="#about">About the Host</a>
+        <a href="#shorts">Shorts</a>
+        <a href="#invite">Request Invitation</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Get In Touch</div>
+      <div class="footer-social">
+        <a href="https://www.youtube.com/@Deejtalks" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/deejbedi" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 0C8.7 0 8.3 0 7 .1 5.8.2 4.9.4 4.1.7c-.8.3-1.5.7-2.2 1.4C1.2 2.8.8 3.5.5 4.3.2 5.1 0 6 .1 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.2.3 2.1.6 2.9.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 2.9.6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.2-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-2.9.1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.2-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.2C21.6 1.2 20.9.8 20.1.5c-.8-.3-1.7-.5-2.9-.6C15.9 0 15.5 0 12.2 0H12zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6zM19.7 5.6a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
+        </a>
+      </div>
+      <div class="footer-contact">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        hello@deejtalks.com
+      </div>
+      <a class="btn btn-sm" href="#invite" style="background:var(--accent-gold);color:#17170a;background-image:none;">Be a Guest</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Deej Talks. All Rights Reserved.</div>
+</footer>
+
+<script>
+  /* ============ Nav: solid on scroll ============ */
+  const nav = document.getElementById("siteNav");
+  const setNavState = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", setNavState);
+  setNavState();
+
+  /* ============ Scroll reveal ============ */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
+
+  /* ============ Marquee loop ============ */
+  const track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ============ Episodes: auto-sync from YouTube ============ */
+  // UULF playlist = the channel's long-form uploads only. Shorts never appear in it.
+  const FEED_URL = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFDZ21UXMcPs5a9noP5AxaYw";
+  const PROXIES = [
+    (u) => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+    (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+    (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u),
+  ];
+  const MAX_EPISODES = 3;
+  const CACHE_KEY = "deejtalks-episodes-v1";
+  const CACHE_TTL = 3 * 60 * 60 * 1000; // 3 hours
+
+  const FALLBACK_EPISODES = [{
+    id: "SbTkOfz-QSE",
+    title: "He Lost His Sight, Not His Vision | The Inspiring Story of a Blind Teacher | Deej Talks Podcast",
+    published: "2026-07-10T13:31:17+00:00",
+  }];
+
+  function parseFeed(xmlText) {
+    const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+    return [...doc.getElementsByTagName("entry")].map((e) => ({
+      id: e.getElementsByTagName("yt:videoId")[0]?.textContent,
+      title: e.getElementsByTagName("title")[0]?.textContent,
+      published: e.getElementsByTagName("published")[0]?.textContent,
+    })).filter((v) => v.id && v.title);
+  }
+
+  async function fetchEpisodes() {
+    // Fresh cache first
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      if (c && Date.now() - c.t < CACHE_TTL && c.data.length) return c.data;
+    } catch (e) {}
+    // Live feed via proxy chain
+    for (const proxy of PROXIES) {
+      try {
+        const res = await fetch(proxy(FEED_URL), { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) continue;
+        const eps = parseFeed(await res.text()).slice(0, MAX_EPISODES);
+        if (eps.length) {
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: eps })); } catch (e) {}
+          return eps;
+        }
+      } catch (e) {}
+    }
+    // Stale cache, then hardcoded fallback
+    try {
+      const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      if (c && c.data.length) return c.data;
+    } catch (e) {}
+    return FALLBACK_EPISODES;
+  }
+
+  function splitTitle(raw) {
+    const parts = raw.split("|").map((s) => s.trim()).filter(Boolean);
+    const clean = parts.filter((p) => !/^(the )?deej ?talks( podcast)?$/i.test(p));
+    return {
+      main: clean[0] || raw,
+      sub: clean[1] || "Deej Talks Podcast",
+    };
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    } catch (e) { return ""; }
+  }
+
+  const thumbUrl = (id) => "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+
+  const player = document.getElementById("player");
+  let featuredId = "SbTkOfz-QSE";
+
+  function setFeatured(ep, autoplay) {
+    featuredId = ep.id;
+    const t = splitTitle(ep.title);
+    document.getElementById("playerTitle").textContent = t.main;
+    document.getElementById("playerSub").textContent = t.sub;
+    document.getElementById("playerDate").textContent = formatDate(ep.published);
+    const wrap = document.getElementById("playerThumbWrap");
+    if (autoplay) {
+      player.classList.add("playing");
+      wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ep.id +
+        '?autoplay=1&rel=0" title="' + t.main.replace(/"/g, "&quot;") +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    } else {
+      player.classList.remove("playing");
+      wrap.innerHTML =
+        '<img id="playerThumb" src="' + thumbUrl(ep.id) + '" onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')" alt="Featured episode: ' + t.main.replace(/"/g, "&quot;") + '" loading="lazy">' +
+        '<span class="big-play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>';
+    }
+  }
+
+  player.addEventListener("click", () => {
+    if (!player.classList.contains("playing")) {
+      const ep = window.__episodes?.find((e) => e.id === featuredId);
+      setFeatured(ep || FALLBACK_EPISODES[0], true);
+    }
+  });
+  player.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); player.click(); }
+  });
+
+  function renderGrid(eps, excludeId) {
+    const grid = document.getElementById("epGrid");
+    const rest = eps.filter((e) => e.id !== excludeId);
+    if (!rest.length) { grid.classList.remove("show"); grid.innerHTML = ""; return; }
+    grid.innerHTML = rest.map((ep) => {
+      const t = splitTitle(ep.title);
+      return '<button class="ep-card" type="button" data-id="' + ep.id + '" aria-label="Play episode: ' + t.main.replace(/"/g, "&quot;") + '">' +
+        '<span class="ep-thumb"><img src="' + thumbUrl(ep.id) + '" onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')" alt="" loading="lazy"></span>' +
+        '<span><h4>' + t.main + '</h4><span class="ep-date">' + formatDate(ep.published) + "</span></span>" +
+        "</button>";
+    }).join("");
+    grid.classList.add("show");
+    grid.querySelectorAll(".ep-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const ep = eps.find((e) => e.id === card.dataset.id);
+        if (!ep) return;
+        setFeatured(ep, true);
+        renderGrid(eps, ep.id);
+        player.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
+  function renderEpisodes(eps) {
+    window.__episodes = eps;
+    // Featured player = newest, remaining episodes as cards
+    setFeatured(eps[0], false);
+    renderGrid(eps, eps[0].id);
+  }
+
+  fetchEpisodes().then(renderEpisodes);
+
+  /* ============ Invite form: opens a pre-filled email ============ */
+  // Replace this with the real inbox that should receive guest applications.
+  const INVITE_EMAIL = "hello@deejtalks.com";
+
+  document.getElementById("inviteForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const subject = "Guest Request - Deej Talks: " + f.name.value;
+    const body =
+      "Name: " + f.name.value +
+      "\nCity: " + f.city.value +
+      "\nEmail: " + f.email.value +
+      "\nPhone: " + f.phone.value +
+      "\nInstagram/LinkedIn/Website: " + f.social.value +
+      "\n\nStory:\n" + f.story.value;
+    window.location.href = "mailto:" + INVITE_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  });
+</script>
+
+</body>
+</html>
