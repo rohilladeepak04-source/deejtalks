@@ -1,43 +1,46 @@
 # Deej Talks
 
-Official website for **Deej Talks** — a podcast by Daljeet Singh Bedi.
+Official website for **Deej Talks** — a conversation podcast hosted by
+Daljeet Singh Bedi.
 
-`index.html` is a single self-contained page: all CSS and JavaScript live inside
-the file, so there is no build step and no dependencies to install. Open it in a
-browser and it works.
+A plain multi-page static site. No build step, no dependencies — open any
+page in a browser and it works. Shared styling and behaviour live in
+`assets/`, so editing one file updates every page at once.
 
-## Sections
+## Pages
 
-| Anchor        | What it is                                              |
-| ------------- | ------------------------------------------------------- |
-| `#top`        | Hero — headline, host photo, main CTAs                  |
-| `#why`        | "The Deej Talks Experience" — six-point value grid      |
-| `#about`      | Host bio and channel stats                              |
-| `#categories` | The kinds of guests the show features                   |
-| `#process`    | Six-step timeline from application to published episode |
-| `#episodes`   | Featured player + episode cards, synced from YouTube    |
-| `#shorts`     | Shorts row                                              |
-| `#invite`     | Guest request form                                      |
+| File               | What it is                                                    |
+| ------------------ | -------------------------------------------------------------|
+| `index.html`        | Home — hero, "why this show", latest episode, host intro     |
+| `about.html`        | The host, how episodes are made, who gets featured           |
+| `episodes.html`     | Full episode archive, synced from YouTube                    |
+| `be-a-guest.html`   | The application process and guest request form               |
+| `assets/css/site.css` | All styling — palette and type live as CSS variables at the top |
+| `assets/js/site.js` | Nav menu, scroll reveals, YouTube sync, and the guest form    |
 
 ## Things you may want to change
 
-All of these are near the bottom of `index.html`, inside the `<script>` block:
+Near the top of `assets/js/site.js`:
 
-- **`FEED_URL`** — the YouTube uploads playlist the episode list reads from.
+- **`FEED`** — the YouTube uploads playlist the episode list reads from.
   It uses the `UULF…` playlist ID, which contains long-form uploads only, so
-  Shorts never leak into the episode grid.
-- **`FALLBACK_EPISODES`** — shown if the feed cannot be reached. Keep at least
-  one real episode here.
-- **`INVITE_EMAIL`** — the inbox that receives guest requests. The form opens a
+  Shorts never leak into the episode list.
+- **`FALLBACK`** — shown if the feed cannot be reached. Keep at least one
+  real episode here.
+- **`INBOX`** — the address that receives guest requests. The form opens a
   pre-filled email in the visitor's mail client; swap it for a form service
   (Formspree, Google Forms, etc.) if you want submissions stored automatically.
 
-Contact address, social links, and the copyright year are plain HTML in the
-footer.
+Near the top of `assets/css/site.css`, the `:root` block holds every color and
+typeface as a named variable — change a value once and it applies everywhere,
+including the dark-band sections and the automatic dark-mode palette.
+
+Contact address, social links, and the footer copy are plain HTML — search
+for `hello@deejtalks.com` across the `.html` files to update it everywhere.
 
 ## Publishing
 
-The page is fully static, so any static host works.
+The site is fully static, so any static host works.
 
 **GitHub Pages** — repository *Settings → Pages → Build and deployment*, set
 source to *Deploy from a branch*, pick the branch and the `/ (root)` folder.
@@ -56,6 +59,6 @@ cd deejtalks
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Serving over `http://` rather than opening the file directly matters for the
+Serving over `http://` rather than opening files directly matters for the
 episode sync — `localStorage` and `fetch` behave inconsistently on `file://`
 URLs.
